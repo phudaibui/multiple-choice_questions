@@ -9,7 +9,6 @@ class QuizzBrain:
     def answer_quizz(self, choices):
         user_answer = input("Enter your choice?: ")
         user_answer = user_answer.lower()
-        print(user_answer)
         while user_answer not in ["a", "b", "c", "d"]:
             print("Invalid answer! Please try again")
             user_answer = input("Enter your choice?: ")
@@ -29,7 +28,7 @@ class QuizzBrain:
         multiple_choices = self.quizz_lists[self.question_num].choices 
         letters = ['A.', 'B.', 'C.', 'D.']
         # self.current_question = self.quizz_lists[self.question_num].question
-        print(html.unescape(self.current_question))
+        print(f"{self.question_num + 1}.{html.unescape(self.current_question)}")
         for i in  range(len(letters)):
             print(letters[i] + html.escape(multiple_choices[i]))
         self.answer_quizz(multiple_choices)
@@ -40,13 +39,14 @@ class QuizzBrain:
     def check_ans(self, user_choice):
         answer = self.quizz_lists[self.question_num].answer
         if user_choice == answer:
-            print("You gave the right answer!")
+            print("You gave the right answer!\n")
             self.score += 1
         else:
-            print("You are stupid")
+            print("You are stupid\n")
         self.question_num += 1
     
     def total_score(self):
+        print("-----------------")
         print("Your total score is", self.score)
 
         

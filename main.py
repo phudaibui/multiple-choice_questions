@@ -17,9 +17,9 @@ def main():
         quizzes.append(ques)
     
     quizz = QuizzBrain(quizzes)
-    
     while quizz.question_is_remaining():
         quizz.show_question()
     quizz.total_score()
+    
 if __name__ == "__main__":
     main() 
